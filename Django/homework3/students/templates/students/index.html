@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Directory</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Classroom Student Directory</h1>
+
+        {% for student in students %}
+
+            <div class="student-card">
+
+                <h2>{{ student.name }}</h2>
+
+                <p>Grade: {{ student.grade }}</p>
+
+                {% if student.passed %}
+                    <p class="passed">Passed</p>
+                {% else %}
+                    <p class="failed">Failed</p>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">No students found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
