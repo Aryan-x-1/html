@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+</head>
+<body>
+    <h2>Welcome {{ username }},</h2>
+    <p>Thank you for submitting the form.</p>
+
+    <h3>Full form data received:</h3>
+    <table>
+    {% for x,y in formData.items %}
+        <tr>
+            <td>{{ x }}</td>
+            <td>:</td>
+            <td>{{ y }}</td>
+        </tr>
+    {% endfor %}
+    </table>
+</body>
+</html>
